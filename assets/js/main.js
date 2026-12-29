@@ -1,30 +1,65 @@
-/* assets/js/main.js */
-// Simple lightbox for images with class .lightbox
-document.addEventListener('DOMContentLoaded', function(){
-  // create overlay
-  var overlay = document.createElement('div');
-  overlay.id = 'lightboxOverlay';
-  overlay.innerHTML = '<img src="" alt="preview"><button aria-hidden="true" style="position:absolute;top:20px;right:24px;font-size:28px;background:none;border:none;color:#fff;cursor:pointer;">✕</button>';
-  document.body.appendChild(overlay);
-
-  var overlayImg = overlay.querySelector('img');
-  var closeBtn = overlay.querySelector('button');
-
-  document.querySelectorAll('[data-lightbox]').forEach(function(el){
-    el.addEventListener('click', function(e){
-      e.preventDefault();
-      var src = el.getAttribute('data-large') || el.getAttribute('href') || el.querySelector('img')?.src;
-      overlayImg.src = src;
-      overlay.style.display = 'flex';
+(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.nav-links');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
     });
-  });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
 
-  overlay.addEventListener('click', function(e){
-    if(e.target === overlay || e.target === closeBtn) overlay.style.display = 'none';
-  });
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+    items.forEach(item => observer.observe(item));
+  } else {
+    items.forEach(item => item.classList.add('is-visible'));
+  }
 
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') overlay.style.display = 'none';
-  });
-});
+  const copy = document.querySelector('[data-copy]');
+  if (copy) {
+    copy.addEventListener('click', async () => {
+      const value = copy.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(value);
+        const old = copy.textContent;
+        copy.textContent = 'Copied';
+        window.setTimeout(() => copy.textContent = old, 1600);
+      } catch {
+        window.location.href = 'mailto:' + value;
+      }
+    });
+  }
 
+  const form = document.querySelector('#contact-form');
+  if (form) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const subject = form.elements.subject.value.trim() || `Portfolio enquiry from ${name}`;
+      const message = form.elements.message.value.trim();
+      const body = `${message}\n\n— ${name}\n${email}`;
+      const mailto = `mailto:ishmael.aslami@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const status = document.querySelector('#form-status');
+      status.textContent = 'Your email application will open with the message prepared. Please send it from your email account.';
+      window.location.href = mailto;
+    });
+  }
+
+  document.querySelectorAll('[data-year]').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+})();
