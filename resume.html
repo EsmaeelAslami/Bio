@@ -1,245 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Resume — Esmaeel Aslami | Biomedical Engineering</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Résumé of Esmaeel Aslami: education, research and teaching experience, conference presentation, awards and technical skills.">
-    <meta name="theme-color" content="#0b1220">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-:root{
-  --ink:#0f172a; --text:#334155; --muted:#64748b; --line:#e5e9f0;
-  --bg:#f6f8fb; --card:#ffffff; --soft:#f1f5f9;
-  --primary:#2563eb; --primary-d:#1d4ed8; --tint:#eef3ff;
-  --navy:#0b1220; --navy-2:#15233d;
-  --radius:16px; --radius-sm:10px;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -14px rgba(15,23,42,.16);
-  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
-a{color:var(--primary);text-decoration:none}
-a:focus-visible,.btn:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:3px;border-radius:8px}
-.container{max-width:1120px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:12px}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-.nav-container{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}
-.logo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;letter-spacing:.04em;font-size:.95rem}
-.nav-links{display:flex;gap:4px;flex-wrap:wrap}
-.nav-links a{color:var(--text);padding:8px 16px;border-radius:999px;font-weight:500;font-size:.95rem;transition:background .2s,color .2s}
-.nav-links a:hover{background:var(--soft);color:var(--ink)}
-.nav-links a.active{background:var(--ink);color:#fff}
-
-/* HEADER */
-header.hero{position:relative;overflow:hidden;color:#fff;padding:84px 0 92px;background:
-  radial-gradient(900px 380px at 88% -10%,rgba(59,130,246,.28),transparent 60%),
-  linear-gradient(135deg,var(--navy),var(--navy-2))}
-.hero-content{display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#93c5fd;margin-bottom:14px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:14px}
-.hero .role{font-size:1.15rem;color:#cbd5e1;max-width:560px;line-height:1.55}
-.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.85rem;color:#e2e8f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
-.chip i{color:#93c5fd;font-size:.8rem}
-.profile-img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid rgba(255,255,255,.16);box-shadow:0 20px 50px -12px rgba(0,0,0,.55);background:var(--navy-2)}
-
-/* LAYOUT */
-.about-container{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding:56px 0 24px;align-items:start;margin-top:-40px;position:relative}
-.stack{display:flex;flex-direction:column;gap:28px}
-.card{background:var(--card);padding:40px 44px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.7)}
-.card h2{font-family:var(--serif);font-weight:600;font-size:1.7rem;color:var(--ink);letter-spacing:-.005em;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.card h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.card h2:not(:first-child){margin-top:38px}
-p{margin-bottom:14px}
-.lead{font-size:1.08rem;color:var(--ink)}
-.highlight{background:var(--tint);padding:20px 24px;border-left:3px solid var(--primary);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:22px 0;color:var(--ink);font-family:var(--serif);font-size:1.12rem;line-height:1.6}
-
-/* INTERESTS */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.interest{background:var(--bg);padding:22px;border-radius:var(--radius-sm);border:1px solid var(--line);transition:transform .25s,box-shadow .25s,border-color .25s}
-.interest:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd5e1}
-.interest .ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--primary);margin-bottom:14px;font-size:1.05rem}
-.interest h3{font-size:1rem;color:var(--ink);margin-bottom:6px}
-.interest p{font-size:.92rem;color:var(--muted);margin:0;line-height:1.55}
-
-/* TIMELINE */
-.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:26px}
-.t-item{position:relative;padding-bottom:24px}
-.t-item:last-child{padding-bottom:0}
-.t-item::before{content:"";position:absolute;left:-34px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
-.t-item h3{font-size:1.02rem;color:var(--ink);line-height:1.4}
-.t-item .where{font-size:.9rem;color:var(--primary);font-weight:500;margin-bottom:6px}
-.t-item p{font-size:.95rem;margin:0}
-.t-date{float:right;font-size:.82rem;color:var(--muted);font-weight:500;margin-left:12px}
-
-/* WORK + LISTS */
-.work{display:grid;gap:14px}
-.work-item{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
-.work-item h3{font-size:1rem;color:var(--ink);margin-bottom:4px}
-.work-item .tagline{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
-.work-item p{font-size:.93rem;margin:0}
-.awards{list-style:none}
-.awards li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem}
-.awards li:last-child{border-bottom:0}
-.awards .yr{flex:0 0 44px;font-weight:600;color:var(--primary);font-size:.9rem}
-.awards strong{color:var(--ink);font-weight:600}
-.quote{margin-top:6px;padding:26px 28px;background:linear-gradient(135deg,#f8faff,#eef3ff);border-radius:var(--radius-sm);border:1px solid #dbe5fb}
-.quote p{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink);margin:0 0 8px;line-height:1.6}
-.quote span{font-size:.82rem;color:var(--muted);letter-spacing:.04em}
-
-/* SIDEBAR */
-.sidebar{position:sticky;top:92px;padding:32px 30px}
-.sidebar h3{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.sidebar h3:not(:first-child){margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.facts{list-style:none}
-.facts li{display:flex;gap:12px;padding:7px 0;font-size:.93rem;line-height:1.5}
-.facts i{color:var(--primary);width:16px;margin-top:4px;font-size:.85rem;text-align:center}
-.facts b{display:block;color:var(--ink);font-weight:600;font-size:.93rem}
-.facts small{color:var(--muted);font-size:.84rem}
-.skill-group{margin-bottom:14px}
-.skill-group:last-child{margin-bottom:0}
-.skill-group .lbl{font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{background:var(--soft);color:var(--ink);padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:500;border:1px solid var(--line)}
-.sidebar p{font-size:.93rem;margin:0}
-
-/* CTA */
-.cta{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;text-align:center;padding:60px 24px;border-radius:var(--radius);margin:32px 0 0;box-shadow:var(--shadow)}
-.cta h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;margin-bottom:10px}
-.cta p{color:#cbd5e1;max-width:560px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:12px 26px;border-radius:999px;background:var(--primary);color:#fff;font-weight:600;font-size:.95rem;transition:background .2s,transform .2s}
-.btn:hover{background:var(--primary-d);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
-.btn.ghost:hover{background:var(--tint)}
-
-/* RESUME */
-.resume-wrap{max-width:900px;margin:-40px auto 0;padding:0 24px;position:relative}
-.rs-row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
-.rs-row:last-child{border-bottom:0}
-.rs-date{font-size:.86rem;color:var(--muted);font-weight:500;padding-top:3px}
-.rs-row h3{font-size:1.02rem;color:var(--ink);line-height:1.4}
-.rs-row .where{font-size:.9rem;color:var(--primary);font-weight:500;margin-bottom:6px}
-.rs-row ul{margin:6px 0 0 18px;font-size:.94rem}
-.rs-row li{margin-bottom:4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-
-/* FOOTER */
-footer{background:var(--navy);color:#94a3b8;text-align:center;padding:30px 24px;margin-top:64px;font-size:.9rem}
-
-/* MOTION */
-@media(prefers-reduced-motion:no-preference){
-  .reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-@media(max-width:960px){
-  .about-container{grid-template-columns:1fr;margin-top:-30px}
-  .sidebar{position:static}
-  .hero-content{flex-direction:column-reverse;text-align:center;align-items:center}
-  .meta{justify-content:center}
-  .hero .role{margin:0 auto}
-}
-@media(max-width:640px){
-  .card{padding:28px 22px}
-  .hero{padding:56px 0 76px}
-  .nav-container{gap:6px}
-  .nav-links{gap:0;flex-wrap:nowrap}
-  .nav-links a{padding:7px 9px;font-size:.8rem}
-  .container{padding:0 18px}
-  .rs-row{grid-template-columns:1fr;gap:4px}
-  .two{grid-template-columns:1fr}
-  .t-date{float:none;display:block;margin:0 0 2px}
-}
-@media print{nav,.cta,.btn,footer{display:none}body{background:#fff}.card{box-shadow:none;border:0}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Esmaeel Aslami — Biomedical Engineering</title>
+<meta name="description" content="Esmaeel Aslami — Biomedical Engineering student with research experience in mechatronics, EEG and neurotechnology.">
+<meta name="theme-color" content="#071925">
+<meta property="og:title" content="Esmaeel Aslami | Resume">
+<meta property="og:description" content="Education, research experience, publication and selected projects.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://esmaeelaslami.github.io/Bio/resume.html">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Primary">
-    <div class="container nav-container">
-        <a class="logo" href="index.html" aria-label="Esmaeel Aslami — home">EA</a>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="resume.html" class="active" aria-current="page">Resume</a>
-            <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>
-        </div>
-    </div>
-</nav>
-
-<header class="hero" style="padding:64px 0 84px">
-    <div class="container reveal">
-        <span class="eyebrow">Resume</span>
-        <h1>Esmaeel Aslami</h1>
-        <p class="role">Biomedical Engineering student · Research assistant, Mechatronics Research Laboratory</p>
-        <a href="Esmaeel_Aslami_CV.pdf" class="btn"><i class="fas fa-download"></i> Download CV (PDF)</a>
-    </div>
-</header>
-
-<div class="resume-wrap" id="main">
-    <div class="card reveal d1">
-        <h2>Education</h2>
-<div class="rs-row"><div class="rs-date">09/2023 – present</div><div><h3>BSc (Hons) in Biomedical Engineering</h3><div class="where">Department of Biomedical Engineering, Islamic Azad University, Qazvin Branch</div><p>GPA 3.65 / 4. Bioelectric track. Selected coursework: Bioelectric Phenomena, Rehabilitation Engineering and Assistive Technologies, Linear Control Systems, Introduction to Computational Intelligence, Principles of Medical Imaging, Medical Instrumentation, Signals and Systems.</p></div></div>
-
-        <h2>Research Experience</h2>
-<div class="rs-row"><div class="rs-date">09/2025 – present</div><div><h3>Research Assistant</h3><div class="where">Mechatronics Research Laboratory (MRL)</div><ul><li>Supported experimental work, data analysis and collaborative projects.</li><li>Contributed to the design and experimental evaluation of aerial and mobile robotic platforms.</li></ul></div></div><div class="rs-row"><div class="rs-date">09/2024 – 03/2026</div><div><h3>Researcher</h3><div class="where">Department of Biomedical Engineering, Islamic Azad University, Qazvin Branch</div><ul><li>Researched AI and deep learning techniques for dermatological image analysis, with a focus on melanoma.</li></ul></div></div>
-
-        <h2>Teaching Experience</h2>
-<div class="rs-row"><div class="rs-date">09/2025 – 02/2026</div><div><h3>Teaching Assistant — Statics and Strength of Materials</h3><div class="where">Islamic Azad University, Qazvin Branch</div><ul><li>Revised course material with a biomedical focus, using the mechanics of human limbs and biological structures as instructional models.</li></ul></div></div><div class="rs-row"><div class="rs-date">02/2025 – 05/2025</div><div><h3>Teaching Assistant — Mechatronics Research Laboratory (MRL)</h3><ul><li>Taught and mentored students in the laboratory’s robotics and automation environment.</li><li>Presented laboratory capabilities and robotic projects to academic visitors, faculty members and student groups.</li></ul></div></div>
-
-        <h2>Conference Presentation</h2>
-<div class="rs-row"><div class="rs-date">2026</div><div><h3>Finite-Time Nonlinear Robust Control of an Active Suspension System under Uncertainties</h3><div class="where">Aslami, E., et al. · ICEE 2026, Tehran, Iran · IEEE Xplore</div><p>Oral presentation and poster presentation.</p></div></div>
-
-        <h2>Awards &amp; Recognition</h2>
-        <ul class="awards">
-            <li><span class="yr">2026</span><span><strong>Refereeing Committee Member</strong>, Lightweight Fighter Robot League — Student Robotics Competition</span></li>
-            <li><span class="yr">2026</span><span><strong>1st Place</strong>, Heavyweight Fighter Robot League — National Technology Olympics, Islamic Azad University</span></li>
-            <li><span class="yr">2026</span><span><strong>Research Scholarship</strong>, Mechatronics Research Laboratory (MRL)</span></li>
-            <li><span class="yr">2022</span><span><strong>Best Idea Award</strong>, Student Achievements Exhibition</span></li>
-        </ul>
-
-        <div class="two" style="margin-top:38px">
-            <div>
-                <h2 style="margin-top:0">Skills</h2>
-                <div class="skill-group"><div class="lbl">Programming</div><div class="tags"><span class="tag">Python</span><span class="tag">MATLAB</span></div></div>
-                <div class="skill-group"><div class="lbl">Machine learning &amp; data</div><div class="tags"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">OpenCV</span><span class="tag">scikit-learn</span><span class="tag">Matplotlib</span></div></div>
-                <div class="skill-group"><div class="lbl">Foundations</div><div class="tags"><span class="tag">Signal processing</span><span class="tag">Calculus</span><span class="tag">Statistics</span><span class="tag">Statics</span></div></div>
-                <div class="skill-group"><div class="lbl">Familiarity</div><div class="tags"><span class="tag">NLP concepts</span><span class="tag">Generative AI</span><span class="tag">LLMs</span></div></div>
-            </div>
-            <div>
-                <h2 style="margin-top:0">Languages</h2>
-                <ul class="facts">
-                    <li><i class="fas fa-language"></i><span><b>Persian</b><small>Native</small></span></li>
-                    <li><i class="fas fa-language"></i><span><b>English</b></span></li>
-                </ul>
-                <h2 style="margin-top:28px">References</h2>
-                <p>Available on request.</p>
-            </div>
-        </div>
-    </div>
-
-    <section class="cta">
-        <h2>Let’s Connect</h2>
-        <p>I am open to research internships and collaborations in rehabilitation engineering, neurotechnology and intelligent healthcare.</p>
-        <a href="contact.html" class="btn">Get in touch <i class="fas fa-arrow-right"></i></a>
-    </section>
-</div>
-
-<footer>
-    © <script>document.write(new Date().getFullYear())</script> Esmaeel Aslami
-</footer>
-
-</body>
-</html>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-shell">
+<a class="brand" href="index.html"><span class="brand-mark">EA</span><span class="brand-name">ESMAEEL ASLAMI<small>Biomedical Engineering</small></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav class="nav-links" id="primary-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<section class="hero page-hero"><div class="container hero-inner"><div><div class="kicker">Resume</div><h1>Esmaeel Aslami.</h1><p class="hero-lead">Biomedical Engineering · Research Assistant · Neurotechnology and mechatronics</p></div></div></section>
+<main id="main" class="container"><section class="section">
+<article class="panel resume-sheet reveal">
+ <div class="resume-header"><div><div class="section-kicker">Curriculum vitae</div><h2>Esmaeel Aslami</h2><p style="margin:5px 0 0;font-size:13px">BSc student in Biomedical Engineering · Bioelectric Track</p></div><div class="resume-contact">Karaj, Iran<br><a href="mailto:ishmael.aslami@gmail.com">ishmael.aslami@gmail.com</a><br><a href="tel:+989372098190">+98 937 209 8190</a></div></div>
+ <section class="resume-section"><h3>Education</h3><div class="resume-entry"><div><h4>BSc In Biomedical Engineering</h4><div class="sub">Islamic Azad University, Qazvin Branch · Bioelectric Track</div><p>Current GPA: 3.65 / 4.00.</p></div></div></section>
+ <section class="resume-section"><h3>Research Experience</h3><div class="resume-entry"><div class="resume-date">Since 2025</div><div><h4>Research Assistant · Mechatronics Research Laboratory (MRL)</h4><p>Contribute to the design and experimental evaluation of aerial and mobile robotic platforms, with a primary focus on mechatronics.</p></div></div></section>
+ <section class="resume-section"><h3>Selected Projects</h3>
+  <div class="resume-entry"><div class="resume-date">Ongoing · Simulation</div><div><h4>Closed-Loop BCI-FES Simulator</h4><p>Python simulation connecting EEG-based movement-intention detection to simulated functional electrical stimulation and a modelled upper-limb response. Not a clinical system.</p></div></div>
+  <div class="resume-entry"><div class="resume-date">In preparation</div><div><h4>EEG Spectrograms And Motor-Imagery Classification</h4><p>Cross-session evaluation of image-processing operations on EEG spectrograms using BCI Competition IV Dataset 2b. The tested operations did not add meaningful information beyond spectral features.</p></div></div>
+  <div class="resume-entry"><div class="resume-date">In preparation</div><div><h4>Graph-Regularized EEG Modelling Of Depression Severity</h4><p>Multi-task EEG modelling using scalp-topology information, ESSR features, and BDI-II, PHQ-9 and ordinal severity targets.</p></div></div>
+ </section>
+ <section class="resume-section"><h3>Publication</h3><div class="publication"><strong>Finite-Time Nonlinear Robust Control of an Active Suspension System under Uncertainties</strong><p>ICEE 2026 · Presented orally and as a poster · Published in IEEE Xplore.</p><a class="text-link" href="https://doi.org/10.1109/ICEE70628.2026.11710501" target="_blank" rel="noopener noreferrer">View publication · DOI 10.1109/ICEE70628.2026.11710501 ↗</a></div></section>
+ <section class="resume-section"><h3>Teaching And Academic Activity</h3><div class="resume-entry"><div class="resume-date">Teaching Assistant</div><div><h4>Statics And Strength Of Materials</h4><p>Supported teaching with examples related to human-limb mechanics and Biomedical Engineering.</p></div></div></section>
+ <section class="resume-section"><h3>Awards And Service</h3><ul class="resume-list"><li>First place, Heavyweight Fighter Robot League · National Technology Olympics, 2026 (team achievement).</li><li>Refereeing Committee Member, Lightweight Fighter Robot League, 2026.</li><li>Best Idea Award, 2022.</li></ul></section>
+ <section class="resume-section"><h3>Technical Skills</h3><p class="skills-line">Python · MATLAB · PyTorch · TensorFlow · scikit-learn · NumPy · Pandas · OpenCV · Matplotlib · Signal Processing · Statistics</p></section>
+</article></section></main>
+<footer class="site-footer"><div class="container footer-inner"><div><div class="footer-name">Esmaeel Aslami</div><div class="footer-meta">BIOMEDICAL ENGINEERING · KARAJ, IRAN</div></div><div class="footer-links"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a><a href="https://github.com/EsmaeelAslami" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><div class="container footer-meta" style="margin-top:22px">© <span data-year></span> Esmaeel Aslami. All rights reserved.</div></footer>
+<script src="assets/js/site.js" defer></script></body></html>
